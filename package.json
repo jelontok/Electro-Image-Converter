@@ -51,7 +51,7 @@
       ]
     },
     "portable": {
-      "artifactName": "${productName} Portable ${version}.exe"
+      "artifactName": "ElectroImgConverter.exe"
     }
   }
 }

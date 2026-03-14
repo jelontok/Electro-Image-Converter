@@ -19,7 +19,7 @@ function createWindow(): void {
     show: false,
     autoHideMenuBar: true,
     frame: false,
-    backgroundColor: '#0f0f1a',
+    backgroundColor: '#0a0f0c',
     webPreferences: {
       preload: join(__dirname, '../preload/index.js'),
       sandbox: false,
@@ -199,9 +199,6 @@ ipcMain.handle('convert-images', async (event, args: ConvertArgs) => {
             quality: options.quality,
             compression: options.optimize ? 'lzw' : 'none'
           })
-          break
-        case 'bmp':
-          pipeline = pipeline.bmp()
           break
         case 'gif':
           pipeline = pipeline.gif()

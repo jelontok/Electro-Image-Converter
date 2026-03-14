@@ -2,7 +2,7 @@ import { useState, useCallback, useEffect, useRef } from 'react'
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
-type ConvertFormat = 'jpeg' | 'png' | 'webp' | 'avif' | 'tiff' | 'bmp' | 'gif'
+type ConvertFormat = 'jpeg' | 'png' | 'webp' | 'avif' | 'tiff' | 'gif'
 type FileStatus = 'pending' | 'converting' | 'done' | 'error'
 
 interface FileItem {
@@ -69,7 +69,6 @@ const FORMATS: Array<{ value: ConvertFormat; label: string; lossy: boolean; desc
   { value: 'jpeg', label: 'JPEG', lossy: true, desc: 'Universal compatibility' },
   { value: 'png', label: 'PNG', lossy: false, desc: 'Lossless, supports transparency' },
   { value: 'tiff', label: 'TIFF', lossy: true, desc: 'Print & archival quality' },
-  { value: 'bmp', label: 'BMP', lossy: false, desc: 'Uncompressed bitmap' },
   { value: 'gif', label: 'GIF', lossy: false, desc: 'Legacy animated format' }
 ]
 
