@@ -7,15 +7,17 @@ Built with Electron 33, React 18, and Sharp.
 ## Features
 
 - Drag & drop images or folders (or double-click the drop zone to browse)
-- Batch convert to **WebP, AVIF, JPEG, PNG, TIFF, BMP, GIF**
-- Quality slider and lossless/lossy presets per format
+- Batch convert to **WebP, AVIF, JPEG, PNG, TIFF, GIF**
+- Quality slider (only shown for lossy formats)
 - JPEG file extension choice: `.jpg` or `.jpeg`
 - Optimize compression and strip EXIF metadata
-- Resize with max width / max height constraints (independently toggleable)
-- **Preview converted images** — click the eye icon on any done file to open a lightbox
+- Resize with max width / max height constraints (independently toggleable, aspect ratio preserved, never upscales)
+- **Preview converted images** — click the eye icon on any done file to open a lightbox (press Esc to close)
+- Per-file "Show in Explorer" button and individual remove button
 - Toast notification on completion with bytes saved
-- Show output file in Explorer after conversion
-- **Light / dark mode toggle** in the title bar (light is the default; dark mode uses near-black)
+- Post-conversion summary (success count + total bytes saved) in the bottom bar
+- Open output folder directly after conversion
+- **Light / dark mode toggle** in the title bar (light is the default)
 - Frameless UI with custom window controls
 
 ## Supported Input Formats
@@ -37,7 +39,7 @@ npm run dist      # Package to portable .exe (output: dist/)
 ```
 
 Produces a single artifact in `dist/`:
-- `Electro Image Converter Portable x.x.x.exe` — single-file portable executable, no installation required
+- `ElectroImgConverter.exe` — single-file portable executable, no installation required
 
 ## Stack
 
