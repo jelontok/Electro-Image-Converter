@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(node -e \"const p=require\\('./package.json'\\); console.log\\(JSON.stringify\\(p.build, null, 2\\)\\)\" 2>&1)",
+      "Bash(rm -rf \"D:/Work/J/ai-test/electro-img-converter/dist\" && cd \"D:/Work/J/ai-test/electro-img-converter\" && npm run dist 2>&1)"
+    ]
+  }
+}
