@@ -2,7 +2,7 @@
 
 A fast, native Windows desktop app for batch image conversion and optimization.
 
-Built with Electron 33, React 18, and Sharp. Created with [Claude Code](https://claude.ai/claude-code).
+Built with Electron 33, React 18, and Sharp. Created with [Claude Code](https://claude.com/product/claude-code).
 
 ## Features
 
