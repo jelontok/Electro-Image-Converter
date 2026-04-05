@@ -850,3 +850,126 @@ body {
   font-size: 13px;
   text-align: center;
 }
+
+/* ── About modal ─────────────────────────────────────────────────────────────── */
+.about-btn {
+  color: var(--text2);
+}
+
+.about-btn:hover {
+  color: var(--accent) !important;
+}
+
+.about-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  animation: fade-in 0.15s ease;
+  backdrop-filter: blur(3px);
+}
+
+.about-box {
+  background: var(--bg1);
+  border: 1px solid var(--border);
+  border-radius: var(--r2);
+  overflow: hidden;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  width: 380px;
+  animation: preview-in 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme="dark"] .about-box {
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.7);
+}
+
+.about-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.about-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text1);
+}
+
+.about-body {
+  padding: 18px 18px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.about-desc {
+  font-size: 13px;
+  color: var(--text1);
+  line-height: 1.6;
+}
+
+.about-link {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 500;
+  transition: color 0.15s;
+}
+
+.about-link:hover {
+  color: var(--accent2);
+  text-decoration: underline;
+}
+
+.about-deps {
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.deps-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--text2);
+}
+
+.marquee-wrap {
+  overflow: hidden;
+  width: 100%;
+}
+
+.marquee-track {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: marquee 22s linear infinite;
+}
+
+.dep-item {
+  font-size: 12px;
+  color: var(--text2);
+  font-family: 'Consolas', 'Courier New', monospace;
+  padding: 0 8px;
+}
+
+.dep-item::after {
+  content: '·';
+  margin-left: 8px;
+  color: var(--bg3);
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}

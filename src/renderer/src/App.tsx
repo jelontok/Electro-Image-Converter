@@ -56,6 +56,7 @@ declare global {
       openFolder: (folderPath: string) => Promise<void>
       convertImages: (args: unknown) => Promise<ConvertResult[]>
       readImagePreview: (filePath: string) => Promise<string>
+      openExternalUrl: (url: string) => Promise<void>
       onProgress: (cb: (data: ProgressData) => void) => () => void
     }
   }
@@ -77,6 +78,13 @@ function fmtSize(bytes: number): string {
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`
   return `${(bytes / 1024 / 1024).toFixed(2)} MB`
 }
+
+const DEPS = [
+  'sharp', '@electron-toolkit/preload', '@electron-toolkit/utils',
+  '@types/react', '@types/react-dom', '@vitejs/plugin-react',
+  'electron', 'electron-builder', 'electron-vite',
+  'react', 'react-dom', 'typescript', 'vite'
+]
 
 // ── Icons ─────────────────────────────────────────────────────────────────────
 
@@ -113,6 +121,16 @@ function IconEye() {
   )
 }
 
+function IconQuestion() {
+  return (
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="10"/>
+      <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+      <line x1="12" y1="17" x2="12.01" y2="17" strokeWidth="3"/>
+    </svg>
+  )
+}
+
 // ── App ───────────────────────────────────────────────────────────────────────
 
 export default function App() {
@@ -139,6 +157,7 @@ export default function App() {
   const [previewFile, setPreviewFile] = useState<FileItem | null>(null)
   const [previewSrc, setPreviewSrc] = useState<string | null>(null)
   const [previewError, setPreviewError] = useState(false)
+  const [showAbout, setShowAbout] = useState(false)
   const dragCounter = useRef(0)
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const selectedFormat = FORMATS.find(f => f.value === format)!
@@ -179,6 +198,16 @@ export default function App() {
     document.addEventListener('keydown', handler)
     return () => document.removeEventListener('keydown', handler)
   }, [previewFile])
+
+  // Close about modal on Escape
+  useEffect(() => {
+    if (!showAbout) return
+    const handler = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShowAbout(false)
+    }
+    document.addEventListener('keydown', handler)
+    return () => document.removeEventListener('keydown', handler)
+  }, [showAbout])
 
   const addFiles = useCallback(async (paths: string[]) => {
     const entries = await window.api.getImageFiles(paths)
@@ -303,6 +332,9 @@ export default function App() {
           <span className="app-name">Electro Image Converter</span>
         </div>
         <div className="wc">
+          <button className="about-btn wc-btn" onClick={() => setShowAbout(true)} title="About">
+            <IconQuestion />
+          </button>
           <button className="theme-btn wc-btn" onClick={() => setDarkMode(d => !d)} title={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}>
             {darkMode ? <IconSun /> : <IconMoon />}
           </button>
@@ -593,6 +625,39 @@ export default function App() {
               ) : (
                 <div className="preview-error">Loading…</div>
               )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ── About modal ── */}
+      {showAbout && (
+        <div className="about-overlay" onClick={() => setShowAbout(false)}>
+          <div className="about-box" onClick={e => e.stopPropagation()}>
+            <div className="about-header">
+              <span className="about-title">About</span>
+              <button className="preview-close" onClick={() => setShowAbout(false)}>✕</button>
+            </div>
+            <div className="about-body">
+              <p className="about-desc">
+                App developed by{' '}
+                <button className="about-link" onClick={() => window.open('https://jelontok.com', '_blank')}>@jelontok</button>
+                {' '}in{' '}
+                <button className="about-link" onClick={() => window.open('https://www.electronjs.org', '_blank')}>Electron</button>
+                {' '}using{' '}
+                <button className="about-link" onClick={() => window.open('https://claude.ai/code', '_blank')}>Claude Code</button>
+                .
+              </p>
+            </div>
+            <div className="about-deps">
+              <span className="deps-label">Dependencies</span>
+              <div className="marquee-wrap">
+                <div className="marquee-track">
+                  {[...DEPS, ...DEPS].map((dep, i) => (
+                    <span key={i} className="dep-item">{dep}</span>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         </div>

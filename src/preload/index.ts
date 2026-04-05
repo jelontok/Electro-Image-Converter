@@ -23,6 +23,7 @@ contextBridge.exposeInMainWorld('api', {
   // Conversion
   convertImages: (args: unknown): Promise<ConvertResult[]> => ipcRenderer.invoke('convert-images', args),
   readImagePreview: (filePath: string): Promise<string> => ipcRenderer.invoke('read-image-preview', filePath),
+  openExternalUrl: (url: string): Promise<void> => ipcRenderer.invoke('open-external-url', url),
 
   // Progress events
   onProgress: (cb: (data: ProgressData) => void): (() => void) => {

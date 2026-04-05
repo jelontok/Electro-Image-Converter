@@ -253,3 +253,15 @@ ipcMain.handle('read-image-preview', async (_, filePath: string) => {
     : 'image/jpeg'
   return `data:${mime};base64,${data.toString('base64')}`
 })
+
+// ── Open external URL in system browser ───────────────────────────────────────
+ipcMain.handle('open-external-url', async (_, url: string) => {
+  try {
+    const parsed = new URL(url)
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+      await shell.openExternal(url)
+    }
+  } catch {
+    // ignore malformed or non-http(s) URLs
+  }
+})
